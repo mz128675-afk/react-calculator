@@ -1,0 +1,276 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+  color: #f1f5f9;
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 40px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.header h1::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- calculator ---------- */
+
+.calculator {
+  width: 360px;
+  max-width: 100%;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.display {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 18px 18px 14px;
+  margin-bottom: 16px;
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.expression {
+  color: #94a3b8;
+  font-size: 1rem;
+  min-height: 1.4em;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result {
+  color: #f8fafc;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  height: 62px;
+  border: none;
+  border-radius: 14px;
+  background: #334155;
+  color: #f1f5f9;
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.06s ease, filter 0.12s ease;
+}
+
+.key:hover {
+  filter: brightness(1.18);
+}
+
+.key:active {
+  transform: scale(0.94);
+}
+
+.key:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.key-op {
+  background: #b45309;
+  color: #fffbeb;
+}
+
+.key-equals {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #fff;
+}
+
+.key-clear {
+  background: #991b1b;
+  color: #fee2e2;
+}
+
+.key-util {
+  background: #475569;
+  color: #e2e8f0;
+}
+
+.hint {
+  margin-top: 14px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* ---------- history ---------- */
+
+.history {
+  width: 360px;
+  max-width: 100%;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.history-head h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.history-clear {
+  border: 1px solid #475569;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.history-clear:hover {
+  background: #334155;
+}
+
+.history-empty {
+  color: #94a3b8;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 430px;
+  overflow-y: auto;
+}
+
+.history-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #f1f5f9;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.history-item:hover {
+  border-color: #f59e0b;
+  background: #16213a;
+}
+
+.history-expr {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.history-result {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.footer {
+  margin-top: 28px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding: 20px 12px 28px;
+  }
+
+  .header h1 {
+    font-size: 1.7rem;
+  }
+
+  .calculator,
+  .history {
+    padding: 14px;
+  }
+
+  .key {
+    height: 56px;
+    font-size: 1.2rem;
+  }
+
+  .result {
+    font-size: 2.1rem;
+  }
+}
